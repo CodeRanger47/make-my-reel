@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakeMyReel</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f97316'/%3E%3Cstop offset='50%25' stop-color='%23f43f5e'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='13' y='15' width='38' height='34' rx='7' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M28 25l12 7-12 7V25z' fill='white'/%3E%3C/svg%3E"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #fffbeb 0%, #fff1f2 45%, #ecfeff 100%);
+      color: #0f172a;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+    .studio-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(10px);
+    }
+    .slot-card.drag-over {
+      border-color: #f43f5e !important;
+      background: #fff1f2 !important;
+      transform: scale(1.01);
+    }
+    .music-tab-active {
+      border-color: #06b6d4 !important;
+      background: linear-gradient(135deg, #ecfeff, #f0fdfa) !important;
+      box-shadow: 0 6px 18px -6px rgba(6, 182, 212, 0.35);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-rose-100 bg-white/90 backdrop-blur-md shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 via-rose-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-rose-500/30">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="4" width="19" height="16" rx="3.5" />
+            <path d="M7 4v3M12 4v3M17 4v3M7 17v3M12 17v3M17 17v3" stroke-opacity="0.75" />
+            <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <h1 class="text-xl font-extrabold tracking-tight text-slate-900">MakeMyReel</h1>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-1.5 text-xs font-semibold">
+        <span id="badgeStep1" class="px-3 py-1.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">1. Reference</span>
+        <span class="text-slate-300">→</span>
+        <span id="badgeStep2" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-400 border border-slate-200">2. Style &amp; Length</span>
+        <span class="text-slate-300">→</span>
+        <span id="badgeStep3" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-400 border border-slate-200">3. Music</span>
+        <span class="text-slate-300">→</span>
+        <span id="badgeStep4" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-400 border border-slate-200">4. Media Slots</span>
+        <span class="text-slate-300">→</span>
+        <span id="badgeStep5" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-400 border border-slate-200">5. Download</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 mt-8 space-y-8">
+    <!-- STEP 1: REFERENCE YOUTUBE URL -->
+    <section class="studio-card rounded-3xl p-6 md:p-7">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-700">Step 1</span>
+        <h2 class="text-xl font-bold text-slate-900">Paste Reference YouTube Video</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7">
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">YouTube Video / Shorts URL</label>
+          <input
+            id="youtubeUrl"
+            type="url"
+            placeholder="https://www.youtube.com/shorts/JTyGD_hBbc8"
+            class="w-full rounded-2xl bg-slate-50 border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 transition"
+          />
+        </div>
+        <div class="lg:col-span-5">
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Optional Style Notes</label>
+          <input
+            id="customInstructions"
+            type="text"
+            placeholder="e.g. Only keep Hindi title 'दिल्ली', warm sunny tones"
+            class="w-full rounded-2xl bg-slate-50 border border-slate-300 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-400 focus:border-rose-400 transition"
+          />
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-xs text-slate-500">AI studies the reference pacing, beat-drop timing, transitions, and overlay typography to build your custom edit template.</p>
+        <button
+          id="analyzeBtn"
+          onclick="analyzeReference()"
+          class="px-6 py-3 rounded-2xl bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 hover:from-orange-600 hover:to-pink-700 disabled:opacity-50 text-white font-semibold text-sm transition shadow-lg shadow-rose-500/25 cursor-pointer"
+        >
+          <span id="analyzeBtnText">Analyze Reference Video</span>
+        </button>
+      </div>
+      <p id="analyzeError" class="hidden mt-4 text-sm font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3"></p>
+    </section>
+
+    <!-- STEP 2: AI BLUEPRINT & DURATION -->
+    <section id="step2Section" class="hidden studio-card rounded-3xl p-6 md:p-7 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-violet-100 text-violet-700">Step 2</span>
+            <h2 id="styleName" class="text-2xl font-extrabold text-slate-900">Style Blueprint</h2>
+          </div>
+          <p id="vibeSummary" class="text-sm text-slate-600 mt-2 max-w-3xl leading-relaxed"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleCodeModal(true)" class="px-4 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 border border-violet-200 text-xs font-semibold transition">
+            View Python Code
+          </button>
+          <button onclick="downloadScript()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-semibold transition">
+            Download .py
+          </button>
+        </div>
+      </div>
+
+      <!-- Duration Selector & Required Media Counter -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-gradient-to-r from-violet-50 via-fuchsia-50/60 to-amber-50/70 border border-violet-100 rounded-2xl p-5">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-bold text-slate-800">Target Edited Video Duration</label>
+            <span class="text-lg font-extrabold text-violet-700"><span id="durationLabel">45</span> seconds</span>
+          </div>
+          <input
+            id="durationSlider"
+            type="range"
+            min="15"
+            max="90"
+            step="5"
+            value="45"
+            oninput="onDurationChange(this.value)"
+            class="w-full accent-violet-600 cursor-pointer"
+          />
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setDuration(15)" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-white hover:bg-violet-100 text-slate-700 border border-violet-200 transition">15s</button>
+            <button onclick="setDuration(30)" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-white hover:bg-violet-100 text-slate-700 border border-violet-200 transition">30s</button>
+            <button onclick="setDuration(45)" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-white hover:bg-violet-100 text-slate-700 border border-violet-200 transition">45s</button>
+            <button onclick="setDuration(60)" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-white hover:bg-violet-100 text-slate-700 border border-violet-200 transition">60s</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex items-center justify-between bg-white border border-violet-200 rounded-2xl p-4 shadow-sm">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-violet-600 font-bold">Required Media</p>
+            <p class="text-3xl font-extrabold text-slate-900 mt-0.5"><span id="requiredCount">0</span> <span class="text-sm font-semibold text-slate-500">pics / clips</span></p>
+            <p class="text-xs text-slate-500 mt-1">Beat drop hits at <strong id="beatDropBadge" class="text-amber-600">7.0s</strong></p>
+          </div>
+          <div class="text-right text-xs">
+            <div id="aspectBadge" class="px-2.5 py-1 rounded-lg bg-violet-100 text-violet-800 font-mono font-bold">9:16</div>
+            <div id="exactDurationBadge" class="mt-1.5 text-slate-500 font-medium">~45.0s total</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable Visual Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-2">
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Overlay Title Text (leave empty to hide)</label>
+          <input id="overlayText" type="text" oninput="syncBlueprintEdits()" class="w-full rounded-xl bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-400" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Font Size (px)</label>
+          <input id="overlayFontSize" type="number" min="30" max="220" value="110" oninput="syncBlueprintEdits()" class="w-full rounded-xl bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Transition Style</label>
+          <select id="transitionStyle" onchange="syncBlueprintEdits()" class="w-full rounded-xl bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900">
+            <option value="hard_cut">Hard Beat Cuts</option>
+            <option value="crossfade">Smooth Crossfade</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Color Mood</label>
+          <select id="colorMood" onchange="syncBlueprintEdits()" class="w-full rounded-xl bg-slate-50 border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900">
+            <option value="natural">Natural</option>
+            <option value="warm">Warm Golden</option>
+            <option value="vibrant">Vibrant Pop</option>
+            <option value="cinematic_dark">Cinematic Dark</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: DEDICATED MUSIC & AUDIO STUDIO -->
+    <section id="step3Section" class="hidden studio-card rounded-3xl p-6 md:p-7 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-100 text-cyan-800">Step 3</span>
+          <h2 class="text-xl font-bold text-slate-900">Add Background Music</h2>
+        </div>
+        <span class="text-xs font-medium text-cyan-700 bg-cyan-50 border border-cyan-200 px-3 py-1 rounded-full">
+          Supports MP3, WAV, M4A &amp; YouTube Audio
+        </span>
+      </div>
+
+      <!-- 4 Bright Selectable Music Source Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <button type="button" id="musicCard_upload" onclick="selectAudioMode('upload')" class="music-tab-active text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-cyan-300 transition cursor-pointer">
+          <div class="text-sm font-bold text-slate-900">Upload Song File</div>
+          <p class="text-xs text-slate-500 mt-1">Pick an MP3 / WAV / M4A from your PC &amp; preview it</p>
+        </button>
+
+        <button type="button" id="musicCard_youtube" onclick="selectAudioMode('youtube')" class="text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-cyan-300 transition cursor-pointer">
+          <div class="text-sm font-bold text-slate-900">Reference Video Audio</div>
+          <p class="text-xs text-slate-500 mt-1">Auto-extract the song from your Step 1 YouTube link</p>
+        </button>
+
+        <button type="button" id="musicCard_youtube_custom" onclick="selectAudioMode('youtube_custom')" class="text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-cyan-300 transition cursor-pointer">
+          <div class="text-sm font-bold text-slate-900">Other YouTube Song</div>
+          <p class="text-xs text-slate-500 mt-1">Paste any other YouTube song link for the soundtrack</p>
+        </button>
+
+        <button type="button" id="musicCard_none" onclick="selectAudioMode('none')" class="text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-cyan-300 transition cursor-pointer">
+          <div class="text-sm font-bold text-slate-900">No Music (Silent)</div>
+          <p class="text-xs text-slate-500 mt-1">Export clean video without any background track</p>
+        </button>
+      </div>
+
+      <!-- Music Mode Specific Inputs -->
+      <div id="musicPanelUpload" class="rounded-2xl border-2 border-dashed border-cyan-300 bg-cyan-50/40 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-sm font-bold text-slate-800">Select your song file (MP3, WAV, M4A, AAC)</p>
+            <p id="audioFileName" class="text-xs text-slate-500 mt-0.5">No song file selected yet</p>
+          </div>
+          <label class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white text-xs font-bold cursor-pointer shadow-md shadow-cyan-500/20">
+            Browse Song File
+            <input id="audioFileInput" type="file" accept="audio/*" class="hidden" onchange="handleAudioFilePick(this.files[0])" />
+          </label>
+        </div>
+
+        <div id="audioPreviewWrap" class="hidden pt-3 border-t border-cyan-200/80 flex flex-wrap items-center gap-3">
+          <audio id="audioPreviewPlayer" controls class="h-10 flex-1 min-w-[240px]"></audio>
+          <button type="button" onclick="useCurrentAudioTime()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-cyan-100 text-cyan-800 border border-cyan-300 text-xs font-bold transition">
+            Set Song Start Time Here
+          </button>
+        </div>
+      </div>
+
+      <div id="musicPanelYoutubeRef" class="hidden rounded-2xl border border-cyan-200 bg-cyan-50/50 p-4 text-sm text-cyan-900">
+        Audio will be extracted automatically from your reference link: <strong id="refAudioUrlDisplay" class="font-mono text-xs break-all"></strong>
+      </div>
+
+      <div id="musicPanelYoutubeCustom" class="hidden rounded-2xl border border-cyan-200 bg-cyan-50/50 p-4 space-y-2">
+        <label class="block text-xs font-bold text-cyan-900">Paste YouTube Song URL</label>
+        <input
+          id="customMusicUrl"
+          type="url"
+          placeholder="https://www.youtube.com/watch?v=..."
+          class="w-full rounded-xl bg-white border border-cyan-300 px-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+        />
+      </div>
+
+      <!-- Fine-Tune Audio Controls -->
+      <div id="audioControlsBox" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Start Song At (seconds)</label>
+          <input
+            id="audioStartSec"
+            type="number"
+            min="0"
+            step="0.5"
+            value="0"
+            oninput="syncAudioSettings()"
+            class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 text-sm text-slate-900"
+          />
+          <p class="text-[11px] text-slate-500 mt-1">Skip song intros (e.g. 12.5 starts right at chorus)</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="flex justify-between text-xs font-bold text-slate-700 mb-2">
+            <span>Music Volume</span>
+            <span id="audioVolumeLabel" class="text-cyan-700">100%</span>
+          </div>
+          <input
+            id="audioVolume"
+            type="range"
+            min="10"
+            max="150"
+            step="5"
+            value="100"
+            oninput="syncAudioSettings()"
+            class="w-full accent-cyan-600 cursor-pointer"
+          />
+          <p class="text-[11px] text-slate-500 mt-1">Boost quiet tracks or soften loud audio</p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Smooth Ending Fade-Out</label>
+          <select id="audioFadeOut" onchange="syncAudioSettings()" class="w-full rounded-xl bg-white border border-slate-300 px-3 py-2 text-sm text-slate-900">
+            <option value="0">None (Hard End)</option>
+            <option value="1.5" selected>1.5 seconds (Smooth)</option>
+            <option value="2.5">2.5 seconds (Gentle)</option>
+            <option value="3.5">3.5 seconds (Cinematic)</option>
+          </select>
+          <p class="text-[11px] text-slate-500 mt-1">Prevents the music from cutting off abruptly</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: NUMBERED MEDIA UPLOADER -->
+    <section id="step4Section" class="hidden studio-card rounded-3xl p-6 md:p-7 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800">Step 4</span>
+            <h2 class="text-xl font-bold text-slate-900">Upload Photos &amp; Videos in Numbered Order</h2>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5">
+            Filled: <strong id="filledCount" class="text-emerald-600">0</strong> / <span id="totalSlotsLabel">0</span> slots
+            (drag files directly onto any numbered box, or bulk-fill)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input id="bulkInput" type="file" multiple accept="image/*,video/*" class="hidden" onchange="handleBulkUpload(this.files)" />
+          <button onclick="document.getElementById('bulkInput').click()" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-xs font-bold transition cursor-pointer">
+            + Bulk Auto-Fill Empty Slots
+          </button>
+          <button onclick="clearAllSlots()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+            Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- Numbered Slots Grid -->
+      <div id="slotsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Render CTA -->
+      <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+        <p class="text-xs text-slate-500">Media is stitched strictly in numerical order (#01 → #N) with auto-rotation, vertical cropping, title overlay, and your chosen music.</p>
+        <button
+          id="renderBtn"
+          onclick="startRender()"
+          class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 via-rose-500 to-violet-600 hover:from-orange-600 hover:to-violet-700 disabled:opacity-50 text-white font-bold text-sm shadow-lg shadow-rose-500/25 transition cursor-pointer"
+        >
+          Generate Edited Video
+        </button>
+      </div>
+      <p id="renderError" class="hidden text-sm font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3"></p>
+    </section>
+
+    <!-- STEP 5: RENDER PROGRESS & DOWNLOAD -->
+    <section id="step5Section" class="hidden studio-card rounded-3xl p-6 md:p-7 space-y-5">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800">Step 5</span>
+        <h2 class="text-xl font-bold text-slate-900">Render &amp; Download</h2>
+      </div>
+
+      <div id="progressBox" class="space-y-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+        <div class="flex justify-between text-sm font-semibold">
+          <span id="progressMessage" class="text-slate-700">Starting render...</span>
+          <span id="progressPct" class="font-mono text-violet-700">0%</span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-orange-500 via-rose-500 to-violet-600 transition-all duration-500 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="resultBox" class="hidden pt-4 flex flex-col items-center gap-5">
+        <video id="resultVideo" controls class="max-h-[540px] rounded-2xl border-4 border-white shadow-2xl bg-black"></video>
+        <div class="flex flex-wrap gap-3">
+          <a id="downloadLink" href="#" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/25">
+            Download Final MP4
+          </a>
+          <button onclick="window.scrollTo({ top: document.getElementById('step4Section').offsetTop - 90, behavior: 'smooth' })" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">
+            Tweak Slots &amp; Re-Render
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Python Script Preview Modal -->
+  <div id="codeModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 class="font-bold text-sm text-slate-800">AI-Customized MoviePy Python Script</h3>
+        <div class="flex gap-2">
+          <button onclick="copyScript()" class="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold">Copy Code</button>
+          <button onclick="toggleCodeModal(false)" class="px-3.5 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">Close</button>
+        </div>
+      </div>
+      <pre id="scriptPreview" class="p-5 text-xs font-mono text-slate-800 overflow-auto bg-amber-50/30 leading-relaxed"></pre>
+    </div>
+  </div>
+
+  <script>
+    let currentAnalysis = null;
+    let currentSlots = [];
+    let currentScript = "";
+    let selectedAudioMode = "upload";
+    let uploadedAudioUrl = null;
+    const slotFilesMap = new Map();
+    let recalcTimer = null;
+    let pollTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function activateBadge(id, colorClasses) {
+      const el = document.getElementById(id);
+      if (el) el.className = `px-3 py-1.5 rounded-full border ${colorClasses}`;
+    }
+
+    function getAudioSettings() {
+      return {
+        audio_start_sec: parseFloat(document.getElementById("audioStartSec").value) || 0,
+        audio_volume: (parseFloat(document.getElementById("audioVolume").value) || 100) / 100.0,
+        audio_fade_out_sec: parseFloat(document.getElementById("audioFadeOut").value) || 0,
+      };
+    }
+
+    function selectAudioMode(mode) {
+      selectedAudioMode = mode;
+      ["upload", "youtube", "youtube_custom", "none"].forEach((m) => {
+        const card = document.getElementById(`musicCard_${m}`);
+        card.classList.toggle("music-tab-active", m === mode);
+      });
+
+      document.getElementById("musicPanelUpload").classList.toggle("hidden", mode !== "upload");
+      document.getElementById("musicPanelYoutubeRef").classList.toggle("hidden", mode !== "youtube");
+      document.getElementById("musicPanelYoutubeCustom").classList.toggle("hidden", mode !== "youtube_custom");
+      document.getElementById("audioControlsBox").classList.toggle("hidden", mode === "none");
+    }
+
+    function handleAudioFilePick(file) {
+      if (!file) return;
+      document.getElementById("audioFileName").textContent = `Selected: ${file.name}`;
+      if (uploadedAudioUrl) URL.revokeObjectURL(uploadedAudioUrl);
+      uploadedAudioUrl = URL.createObjectURL(file);
+      const player = document.getElementById("audioPreviewPlayer");
+      player.src = uploadedAudioUrl;
+      document.getElementById("audioPreviewWrap").classList.remove("hidden");
+    }
+
+    function useCurrentAudioTime() {
+      const player = document.getElementById("audioPreviewPlayer");
+      if (!player) return;
+      document.getElementById("audioStartSec").value = player.currentTime.toFixed(1);
+      syncAudioSettings();
+    }
+
+    function syncAudioSettings() {
+      const vol = document.getElementById("audioVolume").value;
+      document.getElementById("audioVolumeLabel").textContent = `${vol}%`;
+      if (currentAnalysis) {
+        clearTimeout(recalcTimer);
+        recalcTimer = setTimeout(recalculateSlots, 300);
+      }
+    }
+
+    async function analyzeReference() {
+      const url = document.getElementById("youtubeUrl").value.trim();
+      const instructions = document.getElementById("customInstructions").value.trim();
+      const duration = parseInt(document.getElementById("durationSlider").value, 10) || 45;
+      const errEl = document.getElementById("analyzeError");
+      const btn = document.getElementById("analyzeBtn");
+      const btnText = document.getElementById("analyzeBtnText");
+
+      errEl.classList.add("hidden");
+      if (!url) {
+        errEl.textContent = "Please paste a YouTube URL first.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btnText.textContent = "Watching & Analyzing Video with AI...";
+
+      try {
+        const res = await fetch("/api/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            youtube_url: url,
+            custom_instructions: instructions,
+            target_duration: duration,
+            audio_settings: getAudioSettings(),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Analysis failed.");
+
+        currentAnalysis = data.analysis;
+        currentSlots = data.slots;
+        currentScript = data.python_script;
+
+        populateBlueprintUI(data);
+        renderSlotsGrid();
+
+        document.getElementById("refAudioUrlDisplay").textContent = data.analysis.normalized_url || url;
+        document.getElementById("step2Section").classList.remove("hidden");
+        document.getElementById("step3Section").classList.remove("hidden");
+        document.getElementById("step4Section").classList.remove("hidden");
+
+        activateBadge("badgeStep2", "bg-violet-100 text-violet-700 border-violet-200");
+        activateBadge("badgeStep3", "bg-cyan-100 text-cyan-800 border-cyan-200");
+        activateBadge("badgeStep4", "bg-amber-100 text-amber-800 border-amber-200");
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = "Analyze Reference Video";
+      }
+    }
+
+    function populateBlueprintUI(data) {
+      const a = data.analysis;
+      document.getElementById("styleName").textContent = a.style_name;
+      document.getElementById("vibeSummary").textContent = a.vibe_summary;
+      document.getElementById("requiredCount").textContent = data.required_count;
+      document.getElementById("totalSlotsLabel").textContent = data.required_count;
+      document.getElementById("beatDropBadge").textContent = `${a.beat_drop_sec}s`;
+      document.getElementById("aspectBadge").textContent = a.aspect_ratio;
+      document.getElementById("exactDurationBadge").textContent = `~${data.total_duration}s total`;
+
+      const ov = a.title_overlay || {};
+      document.getElementById("overlayText").value = ov.enabled ? (ov.text || "") : "";
+      document.getElementById("overlayFontSize").value = ov.font_size || 110;
+      document.getElementById("transitionStyle").value = a.transition_style || "hard_cut";
+      document.getElementById("colorMood").value = a.color_mood || "natural";
+      document.getElementById("scriptPreview").textContent = currentScript;
+    }
+
+    function setDuration(sec) {
+      document.getElementById("durationSlider").value = sec;
+      onDurationChange(sec);
+    }
+
+    function onDurationChange(val) {
+      document.getElementById("durationLabel").textContent = val;
+      if (!currentAnalysis) return;
+      clearTimeout(recalcTimer);
+      recalcTimer = setTimeout(recalculateSlots, 220);
+    }
+
+    async function recalculateSlots() {
+      syncBlueprintEdits(false);
+      const duration = parseInt(document.getElementById("durationSlider").value, 10);
+      const res = await fetch("/api/recalculate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          analysis: currentAnalysis,
+          target_duration: duration,
+          audio_settings: getAudioSettings(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) return;
+
+      currentSlots = data.slots;
+      currentScript = data.python_script;
+      document.getElementById("requiredCount").textContent = data.required_count;
+      document.getElementById("totalSlotsLabel").textContent = data.required_count;
+      document.getElementById("exactDurationBadge").textContent = `~${data.total_duration}s total`;
+      document.getElementById("scriptPreview").textContent = currentScript;
+
+      for (const key of Array.from(slotFilesMap.keys())) {
+        if (key > currentSlots.length) {
+          URL.revokeObjectURL(slotFilesMap.get(key).previewUrl);
+          slotFilesMap.delete(key);
+        }
+      }
+      renderSlotsGrid();
+    }
+
+    function syncBlueprintEdits(refreshScript = true) {
+      if (!currentAnalysis) return;
+      const text = document.getElementById("overlayText").value;
+      currentAnalysis.title_overlay = {
+        ...(currentAnalysis.title_overlay || {}),
+        enabled: text.trim().length > 0,
+        text: text,
+        font_size: parseInt(document.getElementById("overlayFontSize").value, 10) || 110,
+        y_position: (currentAnalysis.title_overlay && currentAnalysis.title_overlay.y_position) || 180,
+        is_hindi: /[\u0900-\u097F]/.test(text),
+      };
+      currentAnalysis.transition_style = document.getElementById("transitionStyle").value;
+      currentAnalysis.color_mood = document.getElementById("colorMood").value;
+
+      if (refreshScript) {
+        clearTimeout(recalcTimer);
+        recalcTimer = setTimeout(recalculateSlots, 300);
+      }
+    }
+
+    function renderSlotsGrid() {
+      const grid = document.getElementById("slotsGrid");
+      grid.innerHTML = "";
+
+      currentSlots.forEach((slot) => {
+        const num = slot.slot_number;
+        const padded = String(num).padStart(2, "0");
+        const uploaded = slotFilesMap.get(num);
+        const safeIdea = escapeHtml(slot.shot_idea);
+        const safeFileName = uploaded ? escapeHtml(uploaded.file.name) : `At ${slot.start_sec}s`;
+
+        const card = document.createElement("div");
+        card.className = `slot-card rounded-2xl border-2 p-3.5 transition flex flex-col justify-between shadow-sm ${
+          slot.is_beat_drop
+            ? "border-amber-400 bg-amber-50/90"
+            : uploaded
+            ? "border-emerald-400 bg-emerald-50/40"
+            : "border-slate-200 bg-white hover:border-rose-300"
+        }`;
+
+        card.addEventListener("dragover", (e) => { e.preventDefault(); card.classList.add("drag-over"); });
+        card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
+        card.addEventListener("drop", (e) => {
+          e.preventDefault();
+          card.classList.remove("drag-over");
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            assignFileToSlot(num, e.dataTransfer.files[0]);
+          }
+        });
+
+        const previewHtml = uploaded
+          ? uploaded.isVideo
+            ? `<video src="${uploaded.previewUrl}" muted loop autoplay playsinline class="w-full h-36 object-cover rounded-xl bg-slate-900"></video>`
+            : `<img src="${uploaded.previewUrl}" class="w-full h-36 object-cover rounded-xl bg-slate-100" />`
+          : `<div onclick="triggerSlotPicker(${num})" class="w-full h-36 rounded-xl border-2 border-dashed border-slate-300 hover:border-rose-400 bg-slate-50/80 hover:bg-rose-50/50 flex flex-col items-center justify-center cursor-pointer text-slate-500 hover:text-rose-600 transition">
+               <span class="text-2xl font-bold leading-none">+</span>
+               <span class="text-xs font-semibold mt-1.5">Click or Drop File</span>
+               <span class="text-[11px] text-slate-400 mt-0.5">Best: ${escapeHtml(slot.recommended_media)}</span>
+             </div>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold font-mono ${slot.is_beat_drop ? "bg-amber-400 text-amber-950" : "bg-rose-100 text-rose-700"}">#${padded}</span>
+                ${slot.is_beat_drop ? '<span class="text-[10px] font-extrabold uppercase tracking-wide text-amber-700">Beat Drop!</span>' : ""}
+              </div>
+              <span class="text-xs font-mono font-semibold text-slate-500">${slot.duration_sec}s</span>
+            </div>
+            ${previewHtml}
+            <p class="text-xs font-medium text-slate-700 mt-2.5 line-clamp-2" title="${safeIdea}">${safeIdea}</p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px]">
+            <span class="text-slate-500 truncate max-w-[140px]">${safeFileName}</span>
+            <div class="flex gap-2 font-semibold">
+              <input id="fileInput_${num}" type="file" accept="image/*,video/*" class="hidden" onchange="if(this.files[0]) assignFileToSlot(${num}, this.files[0])" />
+              ${uploaded
+                ? `<button onclick="triggerSlotPicker(${num})" class="text-violet-600 hover:underline">Swap</button>
+                   <button onclick="removeSlotFile(${num})" class="text-rose-600 hover:underline">Remove</button>`
+                : `<button onclick="triggerSlotPicker(${num})" class="text-rose-600 hover:underline">Browse</button>`
+              }
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("filledCount").textContent = slotFilesMap.size;
+    }
+
+    function triggerSlotPicker(num) {
+      document.getElementById(`fileInput_${num}`).click();
+    }
+
+    function assignFileToSlot(num, file) {
+      if (slotFilesMap.has(num)) {
+        URL.revokeObjectURL(slotFilesMap.get(num).previewUrl);
+      }
+      slotFilesMap.set(num, {
+        file,
+        previewUrl: URL.createObjectURL(file),
+        isVideo: file.type.startsWith("video/"),
+      });
+      renderSlotsGrid();
+    }
+
+    function removeSlotFile(num) {
+      if (slotFilesMap.has(num)) {
+        URL.revokeObjectURL(slotFilesMap.get(num).previewUrl);
+        slotFilesMap.delete(num);
+      }
+      renderSlotsGrid();
+    }
+
+    function handleBulkUpload(fileList) {
+      const files = Array.from(fileList).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+      let fileIdx = 0;
+      for (const slot of currentSlots) {
+        if (fileIdx >= files.length) break;
+        if (!slotFilesMap.has(slot.slot_number)) {
+          const f = files[fileIdx++];
+          slotFilesMap.set(slot.slot_number, {
+            file: f,
+            previewUrl: URL.createObjectURL(f),
+            isVideo: f.type.startsWith("video/"),
+          });
+        }
+      }
+      document.getElementById("bulkInput").value = "";
+      renderSlotsGrid();
+    }
+
+    function clearAllSlots() {
+      for (const val of slotFilesMap.values()) URL.revokeObjectURL(val.previewUrl);
+      slotFilesMap.clear();
+      renderSlotsGrid();
+    }
+
+    async function startRender() {
+      const errEl = document.getElementById("renderError");
+      errEl.classList.add("hidden");
+
+      if (slotFilesMap.size === 0) {
+        errEl.textContent = "Please upload at least one photo or video into the numbered slots.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      const audioFile = document.getElementById("audioFileInput").files[0];
+      const customMusicUrl = document.getElementById("customMusicUrl").value.trim();
+
+      if (selectedAudioMode === "upload" && !audioFile) {
+        errEl.textContent = "You selected 'Upload Song File' in Step 3 — please pick an MP3/WAV file or switch music mode.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+      if (selectedAudioMode === "youtube_custom" && !customMusicUrl) {
+        errEl.textContent = "Please paste a YouTube song URL in Step 3, or choose another music mode.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      syncBlueprintEdits(false);
+      const audioSettings = getAudioSettings();
+      const formData = new FormData();
+      const filledSlots = currentSlots.filter((s) => slotFilesMap.has(s.slot_number));
+
+      formData.append("config", JSON.stringify({
+        blueprint: currentAnalysis,
+        slots: filledSlots,
+        audio_mode: selectedAudioMode,
+        youtube_url: (currentAnalysis && currentAnalysis.normalized_url) || document.getElementById("youtubeUrl").value.trim(),
+        custom_music_url: customMusicUrl,
+        audio_start_sec: audioSettings.audio_start_sec,
+        audio_volume: audioSettings.audio_volume,
+        audio_fade_out_sec: audioSettings.audio_fade_out_sec,
+      }));
+
+      for (const slot of filledSlots) {
+        formData.append(`slot_${slot.slot_number}`, slotFilesMap.get(slot.slot_number).file);
+      }
+
+      if (selectedAudioMode === "upload" && audioFile) {
+        formData.append("audio_file", audioFile);
+      }
+
+      const btn = document.getElementById("renderBtn");
+      btn.disabled = true;
+      btn.textContent = "Uploading & Rendering...";
+
+      document.getElementById("step5Section").classList.remove("hidden");
+      document.getElementById("resultBox").classList.add("hidden");
+      document.getElementById("progressBox").classList.remove("hidden");
+      updateProgressUI(5, "Uploading media and music to local server...");
+      activateBadge("badgeStep5", "bg-emerald-100 text-emerald-800 border-emerald-200");
+      document.getElementById("step5Section").scrollIntoView({ behavior: "smooth" });
+
+      try {
+        const res = await fetch("/api/render", { method: "POST", body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Render request failed.");
+        pollJobStatus(data.job_id);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove("hidden");
+        btn.disabled = false;
+        btn.textContent = "Generate Edited Video";
+      }
+    }
+
+    function updateProgressUI(pct, msg) {
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressMessage").textContent = msg;
+    }
+
+    function pollJobStatus(jobId) {
+      clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        try {
+          const res = await fetch(`/api/status/${jobId}`);
+          const job = await res.json();
+          updateProgressUI(job.progress || 0, job.message || "Rendering...");
+
+          if (job.status === "completed") {
+            clearInterval(pollTimer);
+            const videoEl = document.getElementById("resultVideo");
+            videoEl.src = `${job.video_url}?t=${Date.now()}`;
+            document.getElementById("downloadLink").href = job.download_url;
+            document.getElementById("resultBox").classList.remove("hidden");
+            document.getElementById("renderBtn").disabled = false;
+            document.getElementById("renderBtn").textContent = "Generate Edited Video";
+          } else if (job.status === "failed") {
+            clearInterval(pollTimer);
+            document.getElementById("renderError").textContent = job.error || job.message;
+            document.getElementById("renderError").classList.remove("hidden");
+            document.getElementById("renderBtn").disabled = false;
+            document.getElementById("renderBtn").textContent = "Generate Edited Video";
+          }
+        } catch (err) {
+          clearInterval(pollTimer);
+        }
+      }, 1500);
+    }
+
+    function toggleCodeModal(show) {
+      document.getElementById("codeModal").classList.toggle("hidden", !show);
+    }
+
+    function copyScript() {
+      navigator.clipboard.writeText(currentScript);
+    }
+
+    async function downloadScript() {
+      if (!currentAnalysis) return;
+      const res = await fetch("/api/export-script", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          blueprint: currentAnalysis,
+          slots: currentSlots,
+          audio_settings: getAudioSettings(),
+        }),
+      });
+      const blob = await res.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "makemyreel_editor.py";
+      a.click();
+    }
+  </script>
+</body>
+</html>
